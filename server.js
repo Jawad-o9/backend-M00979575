@@ -4,6 +4,12 @@ const cors = require("cors");
 const app = express();
 app.use(cors());
 
+app.use(function (request, response, next) {
+    console.log("incoming " + request.method +
+        " request to:" + request.url);
+    next();
+});
+
 var productsArray = [
     {
         id: 1001,
@@ -126,7 +132,6 @@ var productsArray = [
 
 
 app.get("/lessons", function (request, response) {
-    console.log("In comes a request to: " + request.url); // middleware
     response.json(productsArray);
 });
 

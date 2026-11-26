@@ -3,6 +3,7 @@ const cors = require("cors");
 const app = express();
 var path = require("path");
 app.use(cors());
+app.use(express.json());
 
 app.use(function (request, response, next) { //logger middleware
     console.log("incoming " + request.method +
@@ -150,6 +151,12 @@ app.use("/images", express.static(publicPath));
 app.get("/lessons", function (request, response) {
     response.json(productsArray);
 });
+
+app.post("/orders", function (request, response) {
+    var body = request.body;
+    console.log(body);
+    response.json("Order Recieved!");
+})
 
 app.use(function (request, response) {
     response.status(404).send("Page not found!");

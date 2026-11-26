@@ -1,10 +1,10 @@
 const express = require("express");
 const cors = require("cors");
-
 const app = express();
+var path = require("path");
 app.use(cors());
 
-app.use(function (request, response, next) {
+app.use(function (request, response, next) { //logger middleware
     console.log("incoming " + request.method +
         " request to:" + request.url);
     next();
@@ -18,6 +18,7 @@ var productsArray = [
         location: "Hendon",
         price: 150,
         availableInventory: 5,
+        image: "coding.jpeg",
         icon: "fas fa-laptop-code"
     },
     {
@@ -27,6 +28,7 @@ var productsArray = [
         location: "Colindale",
         price: 80,
         availableInventory: 5,
+        image: "martial_arts.jpeg",
         icon: "fas fa-user-ninja"
     },
     {
@@ -36,6 +38,7 @@ var productsArray = [
         location: "Harrow",
         price: 120,
         availableInventory: 5,
+        image: "performing_arts.jpeg",
         icon: "fas fa-theater-masks"
     },
     {
@@ -45,6 +48,7 @@ var productsArray = [
         location: "Camden",
         price: 90,
         availableInventory: 5,
+        image: "yoga.jpeg",
         icon: "fas fa-spa"
     },
     {
@@ -54,6 +58,7 @@ var productsArray = [
         location: "Greenwich",
         price: 70,
         availableInventory: 5,
+        image: "arts_crafts.jpeg",
         icon: "fas fa-palette"
     },
     {
@@ -63,6 +68,7 @@ var productsArray = [
         location: "Wembley",
         price: 110,
         availableInventory: 5,
+        image: "football.jpeg",
         icon: "fas fa-football-ball"
     },
     {
@@ -72,6 +78,7 @@ var productsArray = [
         location: "Camden",
         price: 95,
         availableInventory: 5,
+        image: "dance.jpeg",
         icon: "fas fa-music"
     },
     {
@@ -81,6 +88,7 @@ var productsArray = [
         location: "Hammersmith",
         price: 95,
         availableInventory: 5,
+        image: "chess.jpeg",
         icon: "fas fa-chess"
     },
     {
@@ -90,6 +98,7 @@ var productsArray = [
         location: "Edgware",
         price: 95,
         availableInventory: 5,
+        image: "maths.jpeg",
         icon: "fas fa-calculator"
     },
     {
@@ -99,6 +108,7 @@ var productsArray = [
         location: "Stratford",
         price: 95,
         availableInventory: 5,
+        image: "science.jpeg",
         icon: "fas fa-flask"
     },
     {
@@ -108,6 +118,7 @@ var productsArray = [
         location: "islington",
         price: 95,
         availableInventory: 5,
+        image: "gymnastics.jpeg",
         icon: "fas fa-dumbbell"
     },
     {
@@ -117,6 +128,7 @@ var productsArray = [
         location: "Isle of wight",
         price: 95,
         availableInventory: 5,
+        image: "history.jpeg",
         icon: "fas fa-book"
     },
     {
@@ -126,9 +138,13 @@ var productsArray = [
         location: "Dagenham",
         price: 95,
         availableInventory: 5,
+        image: "cricket.jpeg",
         icon: "fas fa-bat-cricket"
     }
 ]
+
+var publicPath = path.resolve(__dirname, "staticFiles");
+app.use("/images", express.static(publicPath));
 
 
 app.get("/lessons", function (request, response) {

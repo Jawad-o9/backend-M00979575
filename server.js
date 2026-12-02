@@ -169,7 +169,21 @@ app.post("/orders", async function (request, response) {
     let collection = await db.collection("orders");
     let result = await collection.insertOne(body);
     response.send(result);
-})
+});
+
+app.put("/lessons/:_id", async function (request, response) {
+    var body = request.body;
+    let collection = await db.collection("lessons");
+
+    const query = { _id: new ObjectId(request.params._id) };
+    const updates = {
+        $set: request.body
+    };
+
+    let result = await collection.updateOne(query, updates);
+    response.send(result);
+    console.log(result);
+});
 
 app.use(function (request, response) {
     response.status(404).send("Page not found!");

@@ -1,3 +1,10 @@
+require("dotenv").config({ path: "./config.env" });
+const { MongoClient, ObjectId } = require("mongodb");
+const uri = process.env.MONGODB_PREFIX + process.env.MONGODB_USERNAME + ":" +
+    process.env.MONGODB_PASSWORD + process.env.MONGODB_URL;
+const client = new MongoClient(uri);
+const db = client.db("AS_Club");      //database name
+
 const express = require("express");
 const cors = require("cors");
 const app = express();
@@ -11,6 +18,7 @@ app.use(function (request, response, next) { //logger middleware
     next();
 });
 
+/** 
 var productsArray = [
     {
         id: 1001,
@@ -143,13 +151,17 @@ var productsArray = [
         icon: "fas fa-bat-cricket"
     }
 ]
+*/
+
 
 var publicPath = path.resolve(__dirname, "staticFiles");
 app.use("/images", express.static(publicPath));
 
 
-app.get("/lessons", function (request, response) {
-    response.json(productsArray);
+app.get("/lessons", async function (request, response) {
+    let collection = await db.collection("lessons");
+    let results = await collection.find({}).toArray();
+    response.send(results);
 });
 
 app.post("/orders", function (request, response) {

@@ -164,10 +164,11 @@ app.get("/lessons", async function (request, response) {
     response.send(results);
 });
 
-app.post("/orders", function (request, response) {
+app.post("/orders", async function (request, response) {
     var body = request.body;
-    console.log(body);
-    response.json("Order Recieved!");
+    let collection = await db.collection("orders");
+    let result = await collection.insertOne(body);
+    response.send(result);
 })
 
 app.use(function (request, response) {

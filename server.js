@@ -187,6 +187,14 @@ app.put("/lessons/:_id", async function (request, response) {
     console.log(result);
 });
 
+app.delete("/orders/:id", async function (req, res) {
+    const query = { _id: new ObjectId(req.params.id) };
+    const collection = db.collection("orders");
+    let result = await collection.deleteOne(query);
+    console.log(result);
+    res.send(result).status(200);
+});
+
 app.use(function (request, response) {
     response.status(404).send("Page not found!");
 });

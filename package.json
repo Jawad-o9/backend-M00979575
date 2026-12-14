@@ -5,7 +5,7 @@
   "homepage": "https://github.com/Jawad-o9/backend-M00979575",
   "main": "server.js",
   "scripts": {
-    "test": "node server.js"
+    "start": "node server.js"
   },
   "keywords": [],
   "author": "Jawad Ahmed M00979575",

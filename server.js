@@ -1,4 +1,6 @@
 require("dotenv").config({ path: "./config.env" });
+const port = process.env.PORT || 3000;
+
 const { MongoClient, ObjectId } = require("mongodb");
 const uri = process.env.MONGODB_PREFIX + process.env.MONGODB_USERNAME + ":" +
     process.env.MONGODB_PASSWORD + process.env.MONGODB_URL;
@@ -190,6 +192,6 @@ app.use(function (request, response) {
 });
 
 // Starting the server
-app.listen(3000, function () {
-    console.log("App started on port 3000");
+app.listen(port, function () {
+    console.log("App started on port" + port);
 });

@@ -195,6 +195,27 @@ app.delete("/orders/:id", async function (req, res) {
     res.send(result).status(200);
 });
 
+app.get("/enrolment/:lessonid", async function (request, response) {
+    let lessonid = Number(request.params.lessonid);
+    let collection = await db.collection("orders");
+    let orders = await collection.find({}).toArray();
+
+    let count = 0;
+
+    for (let i = 0; i < orders.length; i++) {
+        let ids = orders[i].lessonID;
+        if (ids) {
+            for (let j = 0; j < ids.length; j++) {
+                if (ids[j] === lessonid) {
+                    count++;
+                }
+            }
+        }
+    }
+
+    response.json(count);
+});
+
 app.use(function (request, response) {
     response.status(404).send("Page not found!");
 });

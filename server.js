@@ -216,6 +216,28 @@ app.get("/enrolment/:lessonid", async function (request, response) {
     response.json(count);
 });
 
+app.get("/search/:term", async function (request, response) {
+    let term = request.params.term.toLowerCase();
+    let collection = await db.collection("lessons");
+    let lessons = await collection.find({}).toArray();
+
+    let results = [];
+
+    for (let i = 0; i < lessons.length; i++) {
+        let lesson = lessons[i];
+        let title = String(lesson.title).toLowerCase();
+        let location = String(lesson.location).toLowerCase();
+        let price = String(lesson.price).toLowerCase();
+        let spaces = String(lesson.availableInventory).toLowerCase();
+
+        if (title.includes(term) || location.includes(term) || price.includes(term) || spaces.includes(term)) {
+            results.push(lesson);
+        }
+    }
+
+    response.json(results);
+});
+
 app.use(function (request, response) {
     response.status(404).send("Page not found!");
 });
